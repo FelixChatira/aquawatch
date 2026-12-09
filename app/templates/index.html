@@ -1,40 +1,106 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>AquaWatch</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaWatch | Community Water Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
-	<h1>{{heading}}</h1>
 
+    <header class="site-header">
+        <div class="container">
+            <h1>AquaWatch</h1>
+            <p>Community Water Monitoring</p>
+        </div>
+    </header>
 
-	<p>AquaWatch is a community-focused web
-	 application designed to help residents
-	 report water supply outages, view reported incidents,
-	  and follow their progress.
-	</p>
-	{% with messages = get_flashed_messages(with_categories=true) %}
-		{% for category, message in messages %}
-			<p>{{ message }}
-		{% endfor %}
-	{% endwith %}
+    <main class="container">
 
-	{% if unresolved_reports > 0 %}
-		<p>There are {{unresolved_reports}} unresolved water outage reports.</p>
-	{% else %}
-		<p>There are no unresolved reports.</p>
-	{% endif %}
-	<h1>Latest Water Outage Reports</h1>
-	{% for report in reports %}
-		<p>{{loop.index}}. {{report.location}} : {{report.status}}</p>
-	{% else %}
-		<p>No water outage reports have been submitted yet.</p>
-	{% endfor %}
-	<form method="POST" action="/reports">
-		<input type="text" name="location" placeholder="location" required/>
-		<textarea name="description" placeholder="description of report" required></textarea>
-		<button type="submit">Submit report</button>
-	</form>
+        <section class="welcome-section">
+            <h2>{{ heading }}</h2>
+            <p>
+                AquaWatch helps residents report water supply
+                outages, view incidents and follow their progress.
+            </p>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="summary-section">
+            <h2>Community Overview</h2>
+
+            {% if unresolved_reports > 0 %}
+                <p class="summary-number">{{ unresolved_reports }}</p>
+                <p>Unresolved water outage reports</p>
+            {% else %}
+                <p>No unresolved reports.</p>
+            {% endif %}
+        </section>
+
+        <section class="reports-section">
+            <h2>Latest Water Outage Reports</h2>
+
+            <div class="report-list">
+                {% for report in reports %}
+                    <article class="report-card">
+                        <h3>{{ report.location }}</h3>
+
+                        <span class="status status-{{ report.status|lower|replace(' ', '-') }}">
+                            {{ report.status }}
+                        </span>
+
+                        <p>Report #{{ loop.index }}</p>
+                    </article>
+                {% else %}
+                    <p>No water outage reports have been submitted yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Report a Water Outage</h2>
+
+            <form method="POST" action="/reports">
+
+                <label for="location">Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="Enter your location"
+                    required
+                >
+
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe the water outage"
+                    required
+                ></textarea>
+
+                <button type="submit">Submit Report</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>AquaWatch | Community Water Monitoring</p>
+    </footer>
+
 </body>
 </html>
+

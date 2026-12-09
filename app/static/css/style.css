@@ -1,0 +1,311 @@
+
+/* =================================
+   AquaWatch - Global Styles
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #123B5D;
+    --secondary: #168AAD;
+    --accent: #52B7D5;
+    --background: #F0F7FA;
+    --surface: #FFFFFF;
+    --text: #243B4A;
+    --muted: #718494;
+    --border: #DCE8EE;
+    --success: #16845B;
+    --warning: #B7791F;
+    --info: #2474B5;
+    --shadow: 0 4px 15px rgba(18, 59, 93, 0.06);
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* =================================
+   Header
+================================= */
+
+.site-header {
+    background: var(--primary);
+    color: white;
+    padding: 25px 0;
+    border-bottom: 4px solid var(--secondary);
+}
+
+.site-header h1 {
+    font-size: 30px;
+    letter-spacing: 0.5px;
+}
+
+.site-header p {
+    color: #C8E5F2;
+    font-size: 14px;
+}
+
+/* =================================
+   Welcome Section
+================================= */
+
+.welcome-section {
+    padding: 40px 0 25px;
+}
+
+.welcome-section h2 {
+    color: var(--primary);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: var(--muted);
+    max-width: 650px;
+}
+
+/* =================================
+   General Sections
+================================= */
+
+.summary-section,
+.reports-section,
+.form-section {
+    background: var(--surface);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.summary-section h2,
+.reports-section h2,
+.form-section h2 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+/* =================================
+   Community Summary
+================================= */
+
+.summary-number {
+    color: var(--secondary);
+    font-size: 42px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.summary-section p:last-child {
+    color: var(--muted);
+}
+
+/* =================================
+   Report Cards
+================================= */
+
+.report-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.report-card {
+    background: #F8FBFD;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+    border-radius: 8px;
+    padding: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.report-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.report-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* =================================
+   Report Status Indicators
+================================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+}
+
+.status-reported {
+    background: #FFF3D6;
+    color: #946200;
+}
+
+.status-acknowledged {
+    background: #DDEEFF;
+    color: #205C96;
+}
+
+.status-in-progress {
+    background: #E4E9FF;
+    color: #4959A5;
+}
+
+.status-resolved {
+    background: #DDF5E9;
+    color: #16734C;
+}
+
+/* =================================
+   Flash Messages
+================================= */
+
+.flash {
+    padding: 13px 17px;
+    margin: 15px 0;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.flash-success {
+    background: #DDF5E9;
+    color: #16734C;
+    border: 1px solid #B8E6CE;
+}
+
+.flash-error {
+    background: #FDE8E7;
+    color: #A12D29;
+    border: 1px solid #F5C4C1;
+}
+
+/* =================================
+   Report Submission Form
+================================= */
+
+.form-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-section label {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-section input,
+.form-section textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #FAFCFD;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+.form-section input:focus,
+.form-section textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(22, 138, 173, 0.12);
+}
+
+.form-section textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-section button {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.form-section button:hover {
+    background: var(--primary);
+}
+
+/* =================================
+   Footer
+================================= */
+
+.site-footer {
+    background: var(--primary);
+    color: #C8E5F2;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+/* =================================
+   Responsive Design
+================================= */
+
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+
+    .site-header h1 {
+        font-size: 25px;
+    }
+
+    .welcome-section {
+        padding-top: 28px;
+    }
+
+    .welcome-section h2 {
+        font-size: 22px;
+    }
+
+    .summary-section,
+    .reports-section,
+    .form-section {
+        padding: 18px;
+    }
+
+    .report-list {
+        grid-template-columns: 1fr;
+    }
+}
+
