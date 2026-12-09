@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AquaWatch</title>
+</head>
+<body>
+	<h1>{{heading}}</h1>
+
+
+	<p>AquaWatch is a community-focused web
+	 application designed to help residents
+	 report water supply outages, view reported incidents,
+	  and follow their progress.
+	</p>
+	{% with messages = get_flashed_messages(with_categories=true) %}
+		{% for category, message in messages %}
+			<p>{{ message }}
+		{% endfor %}
+	{% endwith %}
+
+	{% if unresolved_reports > 0 %}
+		<p>There are {{unresolved_reports}} unresolved water outage reports.</p>
+	{% else %}
+		<p>There are no unresolved reports.</p>
+	{% endif %}
+	<h1>Latest Water Outage Reports</h1>
+	{% for report in reports %}
+		<p>{{loop.index}}. {{report.location}} : {{report.status}}</p>
+	{% else %}
+		<p>No water outage reports have been submitted yet.</p>
+	{% endfor %}
+	<form method="POST" action="/reports">
+		<input type="text" name="location" placeholder="location" required/>
+		<textarea name="description" placeholder="description of report" required></textarea>
+		<button type="submit">Submit report</button>
+	</form>
+</body>
+</html>
