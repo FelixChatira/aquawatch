@@ -24,5 +24,7 @@ jobs:
           pip install Flask python-dotenv pytest
 
       - name: Run automated tests
+        env:
+          SECRET_KEY: ci-only-test-secret
         run: python -m pytest
 
