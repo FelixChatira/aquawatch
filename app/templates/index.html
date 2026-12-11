@@ -54,13 +54,11 @@
             <div class="report-list">
                 {% for report in reports %}
                     <article class="report-card">
-                        <h3>{{ report.location }}</h3>
+                        <h3>{{ report[1] }}</h3>
 
-                        <span class="status status-{{ report.status|lower|replace(' ', '-') }}">
-                            {{ report.status }}
-                        </span>
+                            {{ report[2] }}
 
-                        <p>Report #{{ loop.index }}</p>
+                        <p>Report #{{ report[0] }}</p>
                     </article>
                 {% else %}
                     <p>No water outage reports have been submitted yet.</p>
