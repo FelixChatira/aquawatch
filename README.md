@@ -44,7 +44,7 @@ Features such as mobile applications, SMS notifications, GPS integration, and mu
 
 ## Project Status
 
-<text>Initial planning and documentation.</text>
+<text>Done with the application layers and connections using nginx and gunicorn.</text>
 
 ## Learning Focus
 
