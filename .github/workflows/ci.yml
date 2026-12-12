@@ -29,7 +29,7 @@ jobs:
           POSTGRES_PORT: 5432
           POSTGRES_DB: aquawatch
           POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: password
+          POSTGRES_PASSWORD: Aquapost2026#
         run: |
             PGPASSWORD="$POSTGRES_PASSWORD" psql \
               -h "$POSTGRES_HOST" \
@@ -45,7 +45,7 @@ jobs:
           POSTGRES_PORT: 5432
           POSTGRES_DB: aquawatch
           POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: password
+          POSTGRES_PASSWORD: Aquapost2026#
         run: python -m pytest
   
     services:
