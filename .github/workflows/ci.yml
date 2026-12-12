@@ -29,7 +29,7 @@ jobs:
           POSTGRES_PORT: 5432
           POSTGRES_DB: aquawatch
           POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: Aquapost2026#
+          POSTGRES_PASSWORD: password
         run: |
             PGPASSWORD="$POSTGRES_PASSWORD" psql \
               -h "$POSTGRES_HOST" \
@@ -40,11 +40,12 @@ jobs:
 
       - name: Run tests
         env:
+          SECRET_KEY: ci-test-secret-key
           POSTGRES_HOST: localhost
           POSTGRES_PORT: 5432
           POSTGRES_DB: aquawatch
           POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: Aquapost2026#
+          POSTGRES_PASSWORD: password
         run: python -m pytest
   
     services:
