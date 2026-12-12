@@ -7,9 +7,6 @@ def test_homepage_returns_200():
 
 	assert response.status_code == 200
 
-def test_sum():
-	assert 5 + 5 == 10
-
 def test_valid_report_redirects_home():
 	client = app.test_client()
 	
@@ -41,6 +38,6 @@ def test_report_rejects_missing_description():
 		"description": ""
 	}
 
-	response = client.post("reports", data=data)
+	response = client.post("/reports", data=data)
 
 	assert response.status_code == 400

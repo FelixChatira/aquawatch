@@ -23,8 +23,41 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run automated tests
+      - name: Initialize test database
         env:
-          SECRET_KEY: ci-only-test-secret
-        run: python -m pytest
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: 5432
+          POSTGRES_DB: aquawatch
+          POSTGRES_USER: aquawatch
+          POSTGRES_PASSWORD: Aquapost2026#
+        run: |
+            PGPASSWORD="$POSTGRES_PASSWORD" psql \
+              -h "$POSTGRES_HOST" \
+              -p "$POSTGRES_PORT" \
+              -U "$POSTGRES_USER" \
+              -d "$POSTGRES_DB" \
+              -f db/init/01-schema.sql
 
+      - name: Run tests
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: 5432
+          POSTGRES_DB: aquawatch
+          POSTGRES_USER: aquawatch
+          POSTGRES_PASSWORD: Aquapost2026#
+        run: python -m pytest
+  
+  services:
+    postgres:
+      image: postgres:17
+      env:
+        POSTGRES_DB: aquawatch
+        POSTGRES_USER: aquawatch
+        POSTGRES_PASSWORD: Aquapost2026#
+      ports:
+        - 5432:5432
+      options: >-
+        --health-cmd "pg_isready -U aquawatch -d aquawatch"
+        --health-interval 10s
+        --health-timeout 5s
+        --health-retries 5
