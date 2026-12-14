@@ -97,7 +97,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U aquawatch -d aquawatch"
+          --health-cmd "pg_isready -U aquawatch_test -d aquawatch"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
