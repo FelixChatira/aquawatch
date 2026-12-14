@@ -28,8 +28,8 @@ jobs:
           POSTGRES_HOST: localhost
           POSTGRES_PORT: 5432
           POSTGRES_DB: aquawatch
-          POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: Aquapost2026#
+          POSTGRES_USER: aquawatch_test
+          POSTGRES_PASSWORD: Aquapost
         run: |
             PGPASSWORD="$POSTGRES_PASSWORD" psql \
               -h "$POSTGRES_HOST" \
@@ -44,24 +44,24 @@ jobs:
           POSTGRES_HOST: localhost
           POSTGRES_PORT: 5432
           POSTGRES_DB: aquawatch
-          POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: Aquapost2026#
+          POSTGRES_USER: aquawatch_test
+          POSTGRES_PASSWORD: Aquapost
         run: python -m pytest
 
-      services:
-        postgres:
-          image: postgres:17
-          env:
-            POSTGRES_DB: aquawatch
-            POSTGRES_USER: aquawatch
-            POSTGRES_PASSWORD: Aquapost2026#
-          ports:
-            - 5432:5432
-          options: >-
-            --health-cmd "pg_isready -U aquawatch -d aquawatch"
-            --health-interval 10s
-            --health-timeout 5s
-            --health-retries 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: aquawatch
+          POSTGRES_USER: aquawatch_test
+          POSTGRES_PASSWORD: Aquapost
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aquawatch_test -d aquawatch"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
 
   build-and-push:
