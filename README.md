@@ -44,7 +44,11 @@ Features such as mobile applications, SMS notifications, GPS integration, and mu
 
 ## Project Status
 
-<text>Done with the application layers and connections using nginx and gunicorn.</text>
+<text>## Deployment
+
+AquaWatch is containerized and deployed using Docker Compose.
+Production images are published to GitHub Container Registry (GHCR)
+through GitHub Actions using commit-specific tags.</text>
 
 ## Learning Focus
 
