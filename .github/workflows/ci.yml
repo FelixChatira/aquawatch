@@ -28,8 +28,8 @@ jobs:
           POSTGRES_HOST: localhost
           POSTGRES_PORT: 5432
           POSTGRES_DB: aquawatch
-          POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: Aquapost2026#
+          POSTGRES_USER: aquawatch_test
+          POSTGRES_PASSWORD: password_test
         run: |
             PGPASSWORD="$POSTGRES_PASSWORD" psql \
               -h "$POSTGRES_HOST" \
@@ -44,8 +44,8 @@ jobs:
           POSTGRES_HOST: localhost
           POSTGRES_PORT: 5432
           POSTGRES_DB: aquawatch
-          POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: Aquapost2026#
+          POSTGRES_USER: aquawatch_test
+          POSTGRES_PASSWORD: password_test
         run: python -m pytest
   
     services:
@@ -53,8 +53,8 @@ jobs:
         image: postgres:17
         env:
           POSTGRES_DB: aquawatch
-          POSTGRES_USER: aquawatch
-          POSTGRES_PASSWORD: Aquapost2026#
+          POSTGRES_USER: aquawatch_test
+          POSTGRES_PASSWORD: password_test
         ports:
           - 5432:5432
         options: >-
