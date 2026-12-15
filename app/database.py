@@ -1,7 +1,13 @@
 import os
 import psycopg
 
+
 def get_db_connection():
+    database_url = os.environ.get("DATABASE_URL")
+
+    if database_url:
+        return psycopg.connect(database_url)
+
     conn = psycopg.connect(
         host=os.environ.get("POSTGRES_HOST"),
         port=os.environ.get("POSTGRES_PORT"),
