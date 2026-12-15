@@ -8,7 +8,7 @@ def home():
 
 	return render_template(
 	"index.html",
-	heading="Welcome to AquaWatch",
+	heading="Welcome to AquaWatch - Production CI/CD",
 	unresolved_reports=get_report_count(),
 	reports=reports
 	)
