@@ -1,9 +1,11 @@
 volumes:
   postgres_data:
+  prometheus_data:
+  grafana_data:
+
 services:
   web:
-    build: .
-    image: aquawatch:v1
+    image: ghcr.io/felixchatira/aquawatch:sha-11c537984938d3df48c17c780d56e8a505f13eee
     expose:
       - "5000"
     environment:
@@ -57,3 +59,75 @@ services:
     depends_on:
       - web
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128m
+
+
+  
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: aquawatch-prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: aquawatch-node-exporter
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--path.rootfs=/rootfs"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.1
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: aquawatch-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+
+  
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: aquawatch-cadvisor
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    privileged: true
+    devices:
+      - /dev/kmsg
+    restart: unless-stopped
+
