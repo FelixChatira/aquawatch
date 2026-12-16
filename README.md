@@ -167,8 +167,15 @@ See the project documentation for the detailed backup and recovery procedure.
 
 ## Project Documentation
 
-- [Software Requirements Specification](docs/requirements.md)
-- [System Architecture](docs/architecture.md)
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Requirements](docs/requirements.md)
+- [Deployment](docs/deployment.md)
+- [Backup and Recovery](docs/backup-and-recovery.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Monitoring and Observability](docs/monitoring.md)
+
 
 Additional operational documentation will be added as the project documentation is completed.
 
