@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>AquaWatch | Community Water Monitoring</title>
 
     <link rel="stylesheet"
@@ -13,90 +14,210 @@
 <body>
 
     <header class="site-header">
-        <div class="container">
-            <h1>AquaWatch</h1>
-            <p>Community Water Monitoring</p>
+        <div class="container header-content">
+
+            <a href="/" class="brand">
+                <img
+			src="{{ url_for('static', filename='images/aquawatch-logo.gif') }}"
+			alt="AquaWatch"
+			class="brand-logo"
+		>
+                <span>
+                    <strong>AquaWatch</strong>
+                    <small>COMMUNITY WATER MONITORING</small>
+                </span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="#reports">View Reports</a>
+                <a href="#submit-report" class="nav-button">
+                    Report an Outage
+                </a>
+            </nav>
+
         </div>
     </header>
 
-    <main class="container">
+    <main>
 
-        <section class="welcome-section">
-            <h2>{{ heading }}</h2>
-            <p>
-                AquaWatch helps residents report water supply
-                outages, view incidents and follow their progress.
-            </p>
-        </section>
+        <section class="hero-section">
+            <div class="container hero-content">
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
-                <div class="flash flash-{{ category }}">
-                    {{ message }}
+                <div class="hero-text">
+                    <span class="eyebrow">COMMUNITY-POWERED WATER MONITORING</span>
+
+                    <h1>{{ heading }}</h1>
+
+                    <p>
+                        Water disruptions affect entire communities.
+                        AquaWatch helps residents report outages, stay informed
+                        and follow reported incidents.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#submit-report" class="primary-button">
+                            Report a Water Outage
+                        </a>
+
+                        <a href="#reports" class="secondary-button">
+                            Explore Community Reports
+                        </a>
+                    </div>
                 </div>
-            {% endfor %}
-        {% endwith %}
 
-        <section class="summary-section">
-            <h2>Community Overview</h2>
+                <div class="hero-visual">
+                    <div class="water-symbol">≈</div>
+                    <h2>Every Report Matters</h2>
+                    <p>
+                        Better visibility. Stronger communities.
+                        More informed responses.
+                    </p>
+                </div>
 
-            {% if unresolved_reports > 0 %}
-                <p class="summary-number">{{ unresolved_reports }}</p>
-                <p>Unresolved water outage reports</p>
-            {% else %}
-                <p>No unresolved reports.</p>
-            {% endif %}
-        </section>
-
-        <section class="reports-section">
-            <h2>Latest Water Outage Reports</h2>
-
-            <div class="report-list">
-                {% for report in reports %}
-                    <article class="report-card">
-                        <h3>{{ report[1] }}</h3>
-
-                            {{ report[2] }}
-
-                        <p>Report #{{ report[0] }}</p>
-                    </article>
-                {% else %}
-                    <p>No water outage reports have been submitted yet.</p>
-                {% endfor %}
             </div>
         </section>
 
-        <section class="form-section">
-            <h2>Report a Water Outage</h2>
+        <div class="container content-container">
 
-            <form method="POST" action="/reports">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
 
-                <label for="location">Location</label>
-                <input
-                    type="text"
-                    id="location"
-                    name="location"
-                    placeholder="Enter your location"
-                    required
-                >
+            <section class="summary-section">
 
-                <label for="description">Description</label>
-                <textarea
-                    id="description"
-                    name="description"
-                    placeholder="Describe the water outage"
-                    required
-                ></textarea>
+                <div>
+                    <span class="section-label">COMMUNITY OVERVIEW</span>
+                    <h2>Water Supply at a Glance</h2>
+                    <p>Current unresolved reports from the community.</p>
+                </div>
 
-                <button type="submit">Submit Report</button>
+                <div class="stat-card">
+                    <span class="stat-icon">!</span>
 
-            </form>
-        </section>
+                    <div>
+                        <strong class="summary-number">
+                            {{ unresolved_reports }}
+                        </strong>
+                        <span>Unresolved Reports</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="reports-section" id="reports">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">COMMUNITY ACTIVITY</span>
+                        <h2>Latest Water Outage Reports</h2>
+                        <p>See what residents are reporting in their areas.</p>
+                    </div>
+                </div>
+
+                <div class="report-list">
+
+                    {% for report in reports %}
+
+                        <article class="report-card">
+
+                            <div class="report-card-top">
+                                <span class="report-label">
+                                    COMMUNITY REPORT
+                                </span>
+                                <span class="report-id">
+                                    #{{ report[0] }}
+                                </span>
+                            </div>
+
+                            <h3>{{ report[1] }}</h3>
+
+                            <p class="report-description">
+                                {{ report[2] }}
+                            </p>
+
+                            <div class="report-footer">
+                                <span>Reported location</span>
+                                <span>Water supply incident</span>
+                            </div>
+
+                        </article>
+
+                    {% else %}
+
+                        <div class="empty-state">
+                            <span class="empty-icon">💧</span>
+                            <h3>No reports yet</h3>
+                            <p>
+                                Be the first to report a water supply
+                                disruption in your community.
+                            </p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            <section class="form-section" id="submit-report">
+
+                <div class="form-intro">
+                    <span class="section-label">MAKE YOUR VOICE HEARD</span>
+                    <h2>Report a Water Outage</h2>
+                    <p>
+                        Experiencing a water supply disruption?
+                        Share the details so your community can stay informed.
+                    </p>
+                </div>
+
+                <form method="POST" action="/reports">
+
+                    <label for="location">Affected Location</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="e.g. Borrowdale, Harare"
+                        required
+                    >
+
+                    <label for="description">Describe the Problem</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Tell us what is happening..."
+                        required
+                    ></textarea>
+
+                    <button type="submit">
+                        Submit Community Report →
+                    </button>
+
+                    <small>
+                        Please provide accurate information to help
+                        communicate local water supply disruptions.
+                    </small>
+
+                </form>
+
+            </section>
+
+        </div>
 
     </main>
 
     <footer class="site-footer">
-        <p>AquaWatch | Community Water Monitoring</p>
+        <div class="container">
+            <strong>AquaWatch</strong>
+            <p>Making community water disruptions visible.</p>
+            <small>Community Water Monitoring Platform</small>
+        </div>
     </footer>
 
 </body>

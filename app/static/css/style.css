@@ -1,7 +1,7 @@
 
-/* =================================
-   AquaWatch - Global Styles
-================================= */
+/* =========================================
+   AquaWatch - Modern Community Platform
+========================================= */
 
 * {
     box-sizing: border-box;
@@ -12,191 +12,513 @@
 :root {
     --primary: #123B5D;
     --secondary: #168AAD;
-    --accent: #52B7D5;
-    --background: #F0F7FA;
+    --accent: #48CAE4;
+    --background: #F2F7FA;
     --surface: #FFFFFF;
     --text: #243B4A;
     --muted: #718494;
     --border: #DCE8EE;
     --success: #16845B;
-    --warning: #B7791F;
-    --info: #2474B5;
-    --shadow: 0 4px 15px rgba(18, 59, 93, 0.06);
+    --shadow: 0 8px 28px rgba(18, 59, 93, 0.07);
+    --radius: 16px;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
     background: var(--background);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .container {
     width: 90%;
-    max-width: 1100px;
+    max-width: 1160px;
     margin: 0 auto;
 }
 
-/* =================================
-   Header
-================================= */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================================
+   Header and Navigation
+========================================= */
 
 .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.header-content {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--primary);
+}
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.brand strong {
+    display: block;
+    font-size: 21px;
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.brand small {
+    display: block;
+    margin-top: 4px;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.main-nav a {
+    color: var(--primary);
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: var(--secondary);
+}
+
+.main-nav .nav-button {
     background: var(--primary);
     color: white;
-    padding: 25px 0;
-    border-bottom: 4px solid var(--secondary);
+    padding: 11px 19px;
+    border-radius: 8px;
 }
 
-.site-header h1 {
-    font-size: 30px;
-    letter-spacing: 0.5px;
+.main-nav .nav-button:hover {
+    background: var(--secondary);
+    color: white;
 }
 
-.site-header p {
-    color: #C8E5F2;
+/* =========================================
+   Hero Section
+========================================= */
+
+.hero-section {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(72, 202, 228, 0.23), transparent 28%),
+        linear-gradient(120deg, #123B5D, #176B87);
+    color: white;
+    padding: 85px 0;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.eyebrow,
+.section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.7px;
+    margin-bottom: 14px;
+}
+
+.eyebrow {
+    color: #9DE9F5;
+}
+
+.hero-text h1 {
+    max-width: 720px;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.hero-text > p {
+    max-width: 620px;
+    color: #D6EAF2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.primary-button {
+    background: white;
+    color: var(--primary);
+}
+
+.secondary-button {
+    border: 1px solid rgba(255,255,255,0.5);
+    color: white;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-2px);
+}
+
+.secondary-button:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.hero-visual {
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 22px;
+    backdrop-filter: blur(10px);
+}
+
+.water-symbol {
+    font-size: 100px;
+    line-height: 1.2;
+    color: #9DE9F5;
+    text-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.hero-visual h2 {
+    font-size: 21px;
+    margin: 12px 0 8px;
+}
+
+.hero-visual p {
+    color: #D6EAF2;
     font-size: 14px;
 }
 
-/* =================================
-   Welcome Section
-================================= */
+/* =========================================
+   Main Content
+========================================= */
 
-.welcome-section {
-    padding: 40px 0 25px;
+.content-container {
+    padding-top: 45px;
+    padding-bottom: 50px;
 }
 
-.welcome-section h2 {
-    color: var(--primary);
-    font-size: 27px;
+.section-label {
+    color: var(--secondary);
     margin-bottom: 8px;
 }
-
-.welcome-section p {
-    color: var(--muted);
-    max-width: 650px;
-}
-
-/* =================================
-   General Sections
-================================= */
 
 .summary-section,
 .reports-section,
 .form-section {
     background: var(--surface);
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 12px;
     border: 1px solid var(--border);
+    border-radius: var(--radius);
     box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    padding: 32px;
+}
+
+.summary-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
 }
 
 .summary-section h2,
 .reports-section h2,
 .form-section h2 {
     color: var(--primary);
-    font-size: 20px;
-    margin-bottom: 18px;
+    font-size: 25px;
+    line-height: 1.3;
+    margin-bottom: 8px;
 }
 
-/* =================================
-   Community Summary
-================================= */
+.summary-section > div:first-child p,
+.section-heading p,
+.form-intro p {
+    color: var(--muted);
+    font-size: 14px;
+}
 
-.summary-number {
-    color: var(--secondary);
-    font-size: 42px;
-    font-weight: bold;
+/* =========================================
+   Statistics Card
+========================================= */
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 245px;
+    padding: 19px 24px;
+    background: #EFF9FC;
+    border: 1px solid #D6EDF4;
+    border-radius: 13px;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    background: #D8F1F7;
+    color: #DC2626;
+    border-radius: 50%;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--primary);
+    font-size: 34px;
     line-height: 1.2;
 }
 
-.summary-section p:last-child {
+.stat-card div span {
+    display: block;
     color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
 }
 
-/* =================================
-   Report Cards
-================================= */
+/* =========================================
+   Reports
+========================================= */
+
+.section-heading {
+    margin-bottom: 25px;
+}
 
 .report-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 20px;
 }
 
 .report-card {
-    background: #F8FBFD;
+    padding: 24px;
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--secondary);
-    border-radius: 8px;
-    padding: 18px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 14px;
+    border-top: 4px solid var(--secondary);
+    box-shadow: 0 3px 12px rgba(18, 59, 93, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .report-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(18, 59, 93, 0.12);
+}
+
+.report-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.report-label {
+    color: var(--secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.report-id {
+    color: var(--muted);
+    background: var(--background);
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .report-card h3 {
     color: var(--primary);
-    margin-bottom: 12px;
-    font-size: 17px;
+    font-size: 19px;
+    margin-bottom: 10px;
 }
 
-.report-card p {
+.report-description {
     color: var(--muted);
-    font-size: 13px;
-    margin-top: 12px;
+    font-size: 14px;
+    min-height: 55px;
+    overflow-wrap: anywhere;
 }
 
-/* =================================
-   Report Status Indicators
-================================= */
-
-.status {
-    display: inline-block;
-    padding: 5px 11px;
-    border-radius: 20px;
+.report-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 20px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
     font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 0.4px;
 }
 
-.status-reported {
-    background: #FFF3D6;
-    color: #946200;
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    text-align: center;
+    background: #F8FBFD;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
 }
 
-.status-acknowledged {
-    background: #DDEEFF;
-    color: #205C96;
+.empty-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 10px;
 }
 
-.status-in-progress {
-    background: #E4E9FF;
-    color: #4959A5;
+.empty-state h3 {
+    color: var(--primary);
+    margin-bottom: 5px;
 }
 
-.status-resolved {
-    background: #DDF5E9;
-    color: #16734C;
+.empty-state p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
-/* =================================
+/* =========================================
+   Report Submission
+========================================= */
+
+.form-section {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 45px;
+    padding: 38px;
+}
+
+.form-intro h2 {
+    font-size: 28px;
+    margin-bottom: 13px;
+}
+
+.form-intro p {
+    line-height: 1.8;
+}
+
+.form-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-section label {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.form-section input,
+.form-section textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FAFCFD;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-section input:focus,
+.form-section textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(22,138,173,0.12);
+}
+
+.form-section textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.form-section button {
+    margin-top: 8px;
+    padding: 15px 20px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.form-section button:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+}
+
+.form-section form small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
    Flash Messages
-================================= */
+========================================= */
 
 .flash {
-    padding: 13px 17px;
-    margin: 15px 0;
-    border-radius: 7px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    border-radius: 9px;
     font-size: 14px;
 }
 
 .flash-success {
-    background: #DDF5E9;
+    background: #E2F6EC;
     color: #16734C;
     border: 1px solid #B8E6CE;
 }
@@ -207,105 +529,159 @@ body {
     border: 1px solid #F5C4C1;
 }
 
-/* =================================
-   Report Submission Form
-================================= */
-
-.form-section form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.form-section label {
-    color: var(--primary);
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.form-section input,
-.form-section textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--text);
-    background: #FAFCFD;
-    outline: none;
-    margin-bottom: 12px;
-}
-
-.form-section input:focus,
-.form-section textarea:focus {
-    border-color: var(--secondary);
-    box-shadow: 0 0 0 3px rgba(22, 138, 173, 0.12);
-}
-
-.form-section textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.form-section button {
-    background: var(--secondary);
-    color: white;
-    border: none;
-    padding: 14px 20px;
-    border-radius: 7px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.form-section button:hover {
-    background: var(--primary);
-}
-
-/* =================================
+/* =========================================
    Footer
-================================= */
+========================================= */
 
 .site-footer {
-    background: var(--primary);
-    color: #C8E5F2;
+    background: #0D2F49;
+    color: #D6EAF2;
+    padding: 35px 0;
     text-align: center;
-    padding: 22px;
-    margin-top: 40px;
-    font-size: 13px;
 }
 
-/* =================================
+.site-footer strong {
+    display: block;
+    color: white;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.site-footer p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.site-footer small {
+    color: #91B6C8;
+    font-size: 11px;
+}
+
+/* =========================================
    Responsive Design
-================================= */
+========================================= */
+
+@media (max-width: 800px) {
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-visual {
+        max-width: 420px;
+    }
+
+    .form-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
 
 @media (max-width: 600px) {
+
     .container {
         width: 92%;
     }
 
-    .site-header h1 {
-        font-size: 25px;
+    .header-content {
+        min-height: 75px;
+        flex-wrap: wrap;
+        padding: 13px 0;
     }
 
-    .welcome-section {
-        padding-top: 28px;
+    .brand-logo {
+        width: 44px;
+        height: 44px;
     }
 
-    .welcome-section h2 {
-        font-size: 22px;
+    .brand strong {
+        font-size: 18px;
+    }
+
+    .brand small {
+        font-size: 8px;
+    }
+
+    .main-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .main-nav .nav-button {
+        padding: 9px 12px;
+    }
+
+    .hero-section {
+        padding: 55px 0;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .hero-text > p {
+        font-size: 15px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions a {
+        text-align: center;
+    }
+
+    .hero-visual {
+        padding: 25px 18px;
+    }
+
+    .content-container {
+        padding-top: 25px;
     }
 
     .summary-section,
     .reports-section,
     .form-section {
-        padding: 18px;
+        padding: 22px;
+        margin-bottom: 20px;
+    }
+
+    .summary-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stat-card {
+        width: 100%;
+    }
+
+    .summary-section h2,
+    .reports-section h2 {
+        font-size: 21px;
     }
 
     .report-list {
         grid-template-columns: 1fr;
     }
+
+    .form-intro h2 {
+        font-size: 24px;
+    }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+summary-number {
+	color: #DC2626;
+}
