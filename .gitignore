@@ -24,3 +24,6 @@ Thumbs.db
 
 # Database backups
 backups/
+
+# Local development configuration
+compose.override.yaml

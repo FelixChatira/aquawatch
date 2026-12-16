@@ -1,135 +1,46 @@
 # AquaWatch — System Architecture
 
-## 1. Architecture Overview
+## 1. Overview
 
-AquaWatch will use a modular monolithic architecture built with Python and Flask.
+AquaWatch is a community water supply outage reporting platform built with Flask, Jinja, and PostgreSQL.
 
-The application will combine its backend logic and server-rendered frontend within a single deployable application.
+The application follows a modular monolithic architecture. Its backend, frontend, and database work together as one application system, rather than being divided into independently deployed microservices.
 
-Jinja will be used as the template engine, HTML and CSS will provide the user interface, and PostgreSQL will handle persistent data storage.
+The system supports two deployment environments:
 
-## 2. Architectural Components
+- **Local environment:** Docker Compose running inside an Alpine Linux virtual machine hosted through QEMU.
+- **Production environment:** Render hosting the application and Neon providing managed PostgreSQL storage.
 
-### 2.1 Frontend
+## 2. Technology Stack
 
-The frontend will be responsible for presenting information and collecting user input.
-
-Technologies:
-- HTML
-- CSS
-- Jinja templates
-- Basic JavaScript where necessary
-
-Responsibilities:
-- Display outage reports.
-- Provide report submission forms.
-- Display report details and progress updates.
-- Provide administrative pages.
-
-### 2.2 Backend
-
-The backend will be developed using Python and Flask.
-
-Responsibilities:
-- Handle incoming HTTP requests.
-- Process submitted outage reports.
-- Apply application business rules.
-- Authenticate administrators.
-- Manage report statuses.
-- Retrieve and update database records.
-- Render HTML templates using Jinja.
-
-### 2.3 Database
-
-PostgreSQL will provide persistent data storage.
-
-The initial data model will include:
-
-- **Users:** Administrator account information.
-- **Outage Reports:** Information submitted by residents.
-- **Progress Updates:** Updates associated with individual outage reports.
-
-### 2.4 Testing
-
-pytest will be used to automate application tests.
-
-Testing will cover:
-- Application routes.
-- Report submission and retrieval.
-- Administrative authentication.
-- Report status updates.
-- Input validation and access control.
-
-## 3. Application Request Flow
-
-The application will follow this general request lifecycle:
-
-1. A user accesses a page through a web browser.
-2. Flask receives the HTTP request.
-3. The appropriate application route processes the request.
-4. Business logic validates and processes the information.
-5. PostgreSQL is queried or updated when necessary.
-6. Flask passes the resulting data to a Jinja template.
-7. The generated HTML is returned to the browser.
-
-## 4. Report Status Lifecycle
-
-Outage reports will follow this status progression:
-
-REPORTED → ACKNOWLEDGED → IN PROGRESS → RESOLVED
-
-Administrators will manage status changes and publish progress updates.
-
-## 5. Security Considerations
-
-The application will implement the following security measures:
-
-- Secure password hashing for administrator credentials.
-- Authentication for administrative access.
-- Authorization checks on administrative operations.
-- Server-side validation of submitted information.
-- Protection against common web application vulnerabilities.
-- Sensitive configuration values will be kept outside source control.
-
-## 6. Deployment Architecture
-
-The initial application will be developed locally.
-
-Docker will be used to package the application, while Docker Compose will coordinate the application and PostgreSQL services during containerized deployment.
-
-GitHub will host the source code and documentation.
-
-GitHub Actions will be used to automate testing and validation through a CI pipeline.
-
-## 7. Architectural Decisions
-
-| Decision | Choice | Reason |
+| Component | Technology | Responsibility |
 |---|---|---|
-| Application architecture | Modular monolith | Simple to develop and maintain |
-| Backend framework | Flask | Lightweight Python framework |
-| Template engine | Jinja | Server-side HTML rendering |
-| Database | PostgreSQL | Relational data storage |
-| Testing framework | pytest | Automated Python testing |
-| Containerization | Docker | Consistent application packaging |
-| Container orchestration | Docker Compose | Manage application services |
-| CI platform | GitHub Actions | Automate validation and testing |
+| Frontend | HTML, CSS, Jinja | User interface |
+| Backend | Python, Flask | Application logic and HTTP requests |
+| Application server | Gunicorn | Serves the Flask application |
+| Web server / reverse proxy | Nginx | Routes incoming requests to Gunicorn |
+| Database | PostgreSQL | Persistent report storage |
+| Containerization | Docker | Packages application components |
+| Container orchestration | Docker Compose | Runs the local multi-container environment |
+| Testing | pytest | Automated application tests |
+| Version control | Git and GitHub | Source code management |
+| CI/CD | GitHub Actions | Automated testing and image publishing |
+| Container registry | GitHub Container Registry | Stores versioned application images |
+| Production hosting | Render | Hosts the production application |
+| Production database | Neon | Managed PostgreSQL database |
 
-## 8. Initial Architectural Constraints
+## 3. Local Architecture
 
-- The application will serve one community initially.
-- The frontend and backend will remain part of one application.
-- The initial deployment will not use microservices.
-- External municipal integrations are excluded.
-- The application will prioritize simplicity and the agreed Version 1 requirements.
+The local environment runs inside an Alpine Linux virtual machine managed by QEMU.
 
-## 9. Future Considerations
+### 3.1 Request Flow
 
-The architecture may evolve if future requirements justify additional capabilities.
+A browser request follows this path:
 
-Potential future improvements include:
-- Automated notifications.
-- Interactive outage maps.
-- Additional administrative roles.
-- Integration with external water service systems.
-
-These improvements are not part of the initial release.
+1. The user accesses AquaWatch through a browser on the Windows host.
+2. QEMU forwards the request to the Alpine virtual machine.
+3. Nginx receives the request through the published application port.
+4. Nginx forwards the request to the Gunicorn application container.
+5. Gunicorn passes the request to the Flask application.
+6. Flask communicates with PostgreSQL when database operations are required.
+7. The response travels back through

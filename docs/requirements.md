@@ -1,62 +1,69 @@
 # AquaWatch — Software Requirements Specification
 
+**Document version:** 1.0
+**Project status:** Initial release deployed
+
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This document defines the functional and non-functional requirements for AquaWatch, a community water supply outage reporting and monitoring platform.
+This document defines the implemented functional and non-functional requirements of AquaWatch, a community water supply outage reporting platform.
 
-It establishes the initial scope and expected behaviour of the application and serves as a reference during development, testing, and deployment.
+It provides a reference for the application's scope, expected behaviour, testing and operational requirements.
 
 ### 1.2 Project Scope
 
-AquaWatch will initially serve a single community.
+AquaWatch allows community members to submit water outage reports and view previously submitted reports through a web browser.
 
-The platform will allow residents to submit water outage reports and view reported incidents. Administrators will manage reports, update their statuses, and publish progress updates.
+The initial release focuses on core reporting functionality and a simple, responsive interface.
+
+Administrative report management, status tracking and progress updates are not included in the current release.
 
 ### 1.3 Intended Users
 
-- **Residents:** Community members who submit and view outage reports.
-- **Administrators:** Authorized users responsible for managing reports and publishing updates.
+- **Residents:** Submit water outage reports and view reports submitted by the community.
+- **Application operators:** Maintain the application, infrastructure, database and deployment environment.
 
 ## 2. Functional Requirements
 
-| ID | Requirement |
-|---|---|
-| FR-01 | Residents shall be able to submit water outage reports. |
-| FR-02 | Residents shall be able to view submitted outage reports. |
-| FR-03 | Residents shall be able to view individual outage details. |
-| FR-04 | Administrators shall be able to authenticate securely. |
-| FR-05 | Administrators shall be able to view and manage outage reports. |
-| FR-06 | Administrators shall be able to update report statuses. |
-| FR-07 | Administrators shall be able to publish progress updates on reports. |
+| ID | Requirement | Status |
+|---|---|---|
+| FR-01 | Residents shall be able to submit water outage reports. | Implemented |
+| FR-02 | Residents shall be able to view submitted reports on the homepage. | Implemented |
+| FR-03 | The application shall require a location and description when submitting a report. | Implemented |
+| FR-04 | Submitted reports shall be stored persistently in PostgreSQL. | Implemented |
+| FR-05 | The application shall display feedback following successful report submission. | Implemented |
 
 ## 3. Non-Functional Requirements
 
-| ID | Requirement |
-|---|---|
-| NFR-01 | The user interface shall be responsive on desktop and mobile browsers. |
-| NFR-02 | User passwords shall be stored using secure password hashing. |
-| NFR-03 | User input shall be validated before processing. |
-| NFR-04 | Administrative functions shall require authentication and appropriate authorization. |
-| NFR-05 | The application shall be maintainable, modular, and testable. |
-| NFR-06 | The application shall support containerized deployment using Docker. |
+| ID | Requirement | Status |
+|---|---|---|
+| NFR-01 | The interface shall support desktop and mobile browsers. | Implemented |
+| NFR-02 | The application shall use PostgreSQL for persistent storage. | Implemented |
+| NFR-03 | The application shall support containerized deployment using Docker. | Implemented |
+| NFR-04 | The application shall be testable using automated pytest tests. | Implemented |
+| NFR-05 | Sensitive configuration shall be supplied through environment variables rather than hardcoded credentials. | Implemented |
+| NFR-06 | The production application shall be accessible over HTTPS. | Implemented |
+| NFR-07 | The application shall support automated CI/CD workflows. | Implemented |
 
-## 4. Report Status Lifecycle
+## 4. Application Data
 
-An outage report shall move through the following statuses:
+The initial database schema contains the following report fields:
 
-1. REPORTED
-2. ACKNOWLEDGED
-3. IN PROGRESS
-4. RESOLVED
+- **ID:** Unique report identifier.
+- **Location:** Location associated with the reported outage.
+- **Description:** Description supplied by the resident.
 
-Administrators shall be responsible for updating report statuses.
+The current release does not implement report status tracking or progress-update records.
 
 ## 5. Out of Scope
 
-The initial release will not include:
+The following capabilities are not included in the initial release:
 
+- Administrator authentication and protected administrative pages.
+- Administrative report management.
+- Report status changes and lifecycle tracking.
+- Progress updates associated with individual reports.
 - Native Android or iOS applications.
 - SMS or automated messaging notifications.
 - GPS-based location tracking or interactive maps.
@@ -65,20 +72,36 @@ The initial release will not include:
 
 ## 6. Assumptions and Constraints
 
-- The initial deployment will serve one community.
-- Residents will access the platform through a web browser.
-- Administrators will manage reports through a protected administrative interface.
-- The application will use Flask and Jinja for its web application layer.
-- PostgreSQL will be used for persistent data storage.
+- Residents access the platform through a web browser.
+- The application initially serves a single community.
+- Flask and Jinja provide the application and presentation layers.
+- PostgreSQL provides persistent data storage.
+- Docker and Docker Compose support local containerized operation.
+- The production application is hosted on Render.
+- Neon provides the production PostgreSQL database.
+- GitHub Actions automates testing and deployment workflows.
 
 ## 7. Acceptance Criteria
 
-The initial release will be considered functionally complete when:
+The initial release is considered functionally complete when:
 
-- A resident can submit an outage report.
-- A resident can view submitted reports and their details.
-- An administrator can log in.
-- An administrator can update report statuses.
-- An administrator can publish progress updates.
-- Unauthorized users cannot access administrative functions.
-- The core application functionality passes its automated tests.
+1. A resident can submit a report with a location and description.
+2. The application rejects submissions with missing required fields.
+3. Submitted reports appear on the homepage.
+4. Submitted reports remain available after the application is restarted or the page is refreshed.
+5. Automated application tests pass.
+6. The application can be deployed and accessed through its production HTTPS endpoint.
+
+## 8. Future Considerations
+
+Potential future enhancements include:
+
+- Administrator authentication and authorization.
+- Report status tracking.
+- Progress updates and incident history.
+- Individual report detail pages.
+- Automated notifications.
+- Interactive outage maps.
+- Integration with external water service systems.
+
+These capabilities require additional requirements and implementation work before they can be considered part of the application

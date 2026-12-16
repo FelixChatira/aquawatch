@@ -13,7 +13,7 @@ echo "Waiting for application to become ready..."
 
 attempt=1
 max_attempts=15
-
+#Helps allow application to become ready first
 while [ "$attempt" -le "$max_attempts" ]; do
   if curl -fsS http://localhost:5000/ > /dev/null; then
     echo "Deployment successful!"
